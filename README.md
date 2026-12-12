@@ -1,9 +1,32 @@
 # Spåra med Kotten – siffror och bokstäver
 
-A Skolappar app for förskolan (3–5 years): trace with a finger (or a mouse) together with Kotten.
-Plain HTML, CSS and JavaScript, no build step, no packages. Built on Skolappar's "grund" starter.
+Spåra med fingret tillsammans med Kotten: regn, vågor och sniglar, siffrorna 0–10, stora bokstäver med Å, Ä och Ö – och ditt eget namn.
+
+![Spåra med Kotten – siffror och bokstäver](https://www.skolappar.org/images/5cf62bc5ac96d19741de89e0ff0dea3a.png)
+
+**Spela:** https://sparakotten.skolappar.org · **På Skolappar:** [skolappar.org/app/sparakotten](https://www.skolappar.org/app/sparakotten) · öppen källkod (MIT)
+
+## Om appen
+
+Barnet följer en väg med fingret eller musen. En grön prick visar var man börjar, pilar visar hållet och en stjärna var strecket slutar. Vägen är bred och förlåtande, och efter två försök visar Kotten vägen, så ingen fastnar. När figuren är klar blir den levande: tvåan blir en svan, fyran en segelbåt och åttan en snögubbe. Siffran sägs och räknas med bilder, och bokstaven sägs med ett ord ("U – som i uggla"). En vuxen kan skriva in barnets namn, som bara sparas på enheten, så att barnet kan spåra sitt eget namn. Gratis, ingen reklam och inga köp.
+
+## Läroplanen
+
+Spåra med Kotten är gjord för förskolan och utgår från förskolans läroplan, Lpfö 18.
+
+Förskolan ska ge varje barn förutsättningar att utveckla
+- intresse för skriftspråk och förståelse för symboler och deras kommunikativa funktioner,
+- förståelse för tal, antal och ordning (siffrorna räknas med bilder),
+- sin motorik – här finmotoriken och samspelet mellan öga och hand.
+
+`curriculum.json` is `[]` (förskolan has no centralt innehåll).
+
+## Om Skolappar
+
+Spåra med Kotten är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lpfö 18 för förskolan, Lgr22 för grundskolan), är gratis att använda och är öppen källkod. Spåra med Kotten körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## What the child does
+
 Four big pictures on the start screen, nothing to read:
 
 - **Linjer** – rain straight down from a cloud, waves, mountains, a bouncing ball, a sun (a circle)
@@ -27,15 +50,8 @@ traced figures are shown as a small collection, and "En gång till". No timer, n
 Difficulty rises per activity: numbers 0–5, then 0–7, then 0–10; straight letters, then round ones,
 then Å Ä Ö Q W.
 
-## Lpfö 18 (förskolan)
-Förskolan ska ge varje barn förutsättningar att utveckla
-- intresse för skriftspråk och förståelse för symboler och deras kommunikativa funktioner,
-- förståelse för tal, antal och ordning (siffrorna räknas med bilder),
-- sin motorik – här finmotoriken och samspelet mellan öga och hand.
-
-`curriculum.json` is `[]` (förskolan has no centralt innehåll).
-
 ## Files
+
 - `index.html`, `style.css` – the screens; the top-left 80 × 80 px stay empty for Skolappar's Kotten.
 - `app.js` – the engine: rounds, the tracing board (pointer events, so touch and mouse both work),
   sound, recorded speech, Kotten's moods, rising difficulty, progress and "i dag" on the device,
@@ -48,3 +64,13 @@ Förskolan ska ge varje barn förutsättningar att utveckla
 - `kotten/` – Kotten, the official pictures from skolappar.org/kotten/.
 
 Voice: OmniVoice (k2-fsa, CC BY-NC); the full attribution is in the app's "För vuxna".
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
